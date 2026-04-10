@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Project Rock Paper and Scissors and my pseudocope codes will be written here?
 
 The game logic
@@ -21,3 +22,6 @@ Took me several days to be able to understand the logic and was able to complete
 12. Finally printed out the final score after the loop using console. hence the playRound call in the loop.
 
 Honestly i had help with Ai as i couldnt understand it enough to ask questions on the group...
+=======
+# javascript
+>>>>>>> f7bffc426419cd299b8dd7191856c920b980e8c1
