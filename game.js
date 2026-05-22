@@ -1,6 +1,4 @@
-// let humanScore = 0;
-// let computerScore = 0;
-//functiomn to get the computer choice
+
 function getComputerChoice() {
   const computer = Math.floor(Math.random() * 3) + 1;
   let computerChoice;
@@ -14,44 +12,56 @@ function getComputerChoice() {
   return computerChoice;
 }
 
-//function to get the user choice
-function getHumanChoice() {
-  let humanChoice = prompt("Please enter Rock Paper or Scissors: ");
-  humanChoice = humanChoice.toLowerCase();
-  return humanChoice;
-}
-
 function playGame() {
   let humanScore = 0;
   let computerScore = 0;
 
   //Function to decide the winner of the playrounds
   function playRound(humanChoice, computerChoice) {
+    let result = document.getElementById("result")
+
     if (humanChoice === computerChoice) {
-      console.log(`It's a tie. You chose ${humanChoice}, computer chose ${computerChoice}`);
+      result.textContent = `It's a tie. You chose ${humanChoice}, computer chose ${computerChoice}`;
     } else if (
       (humanChoice === "rock" && computerChoice === "scissors") ||
       (humanChoice === "scissors" && computerChoice === "paper") ||
       (humanChoice === "paper" && computerChoice === "rock")
     ) {
-      console.log(`You won! ${humanChoice} beats ${computerChoice}`);
+      result.textContent = `You won! ${humanChoice} beats ${computerChoice}`;
       humanScore++
     } else {
-      console.log(`You Lose! ${computerChoice} beats ${humanChoice}`);
+      result.textContent = `You Lose! ${computerChoice} beats ${humanChoice}`;
       computerScore++
+    }
+
+    const output = document.getElementById("score");
+    output.textContent = `Score → Human: ${humanScore}, Computer: ${computerScore}`
+
+    if (humanScore === 5) {
+      result.textContent = "Congratulations You have Won the Game!!.";
+      rock.removeEventListener("click", rockHandler);
+      paper.removeEventListener("click", paperHandler);
+      scissors.removeEventListener("click", scissorsHandler);
+    } else if (computerScore === 5) {
+      result.textContent = "You lost the game. Computer Won!!";
+      rock.removeEventListener("click", rockHandler);
+      paper.removeEventListener("click", paperHandler);
+      scissors.removeEventListener("click", scissorsHandler);
     }
   }
 
-  for (let i = 0; i < 5; i++) {
-    let computerChoice = getComputerChoice()
-    let humanChoice = getHumanChoice()
-    playRound(humanChoice, computerChoice)
-    // let winner = decideWinner(humanChoice, computerChoice)
+  const rock = document.querySelector("#rock");
+  const paper = document.querySelector("#paper");
+  const scissors = document.querySelector("#scissors");
 
+  const rockHandler = () => { playRound("rock", getComputerChoice()) };
+  const paperHandler = () => { playRound("paper", getComputerChoice()) };
+  const scissorsHandler = () => { playRound("scissors", getComputerChoice()) }
 
+  rock.addEventListener("click", rockHandler);
+  paper.addEventListener("click", paperHandler);
+  scissors.addEventListener("click", scissorsHandler);
 
-  }
-  console.log(`Score → Human: ${humanScore}, Computer: ${computerScore}`);
 }
 
 playGame();
